@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
-OUT="$ROOT/EXAM_MOBILE_Amri_Bennacef_Bricola.zip"
+OUT="$ROOT/EXAM_MOBILE_Amri_Salim_Bennacef_MohamedAmine_Bricola.zip"
 rm -f "$OUT"
 STAGING="$(mktemp -d)"
 mkdir -p "$STAGING/projet" "$STAGING/captures" "$STAGING/validation"

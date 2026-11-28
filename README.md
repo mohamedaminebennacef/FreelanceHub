@@ -26,7 +26,7 @@ Une personne qui veut les deux rôles doit créer deux comptes. Les comptes, ses
 2. Exécuter `npm install`.
 3. Exécuter `npx tsc --noEmit`.
 4. Exécuter `npm test -- --runInBand`.
-5. Exécuter `npx expo start` puis ouvrir dans Expo Go ou un émulateur.
+5. Exécuter `npx expo start`, puis scanner le QR code avec l’application Expo Go (téléphone sur le même réseau Wi-Fi) ou appuyer sur `a` pour ouvrir l’émulateur Android.
 
 Aucun fichier `.env` ni aucune clé externe n’est nécessaire.
 
@@ -49,6 +49,13 @@ Sur l’écran de connexion, les puces « Client démo » et « Freelance démo 
 8. Ouvrir **Mes missions**, sélectionner la mission et accepter la candidature du freelance.
 
 Cette méthode doit produire une mission `Attribuée`, une candidature `Acceptée` et les autres candidatures `Refusées`.
+
+Rechercher / filtrer (freelance) : dans **Missions**, taper « application », choisir la compétence « react native », budget min. 2000, tri « budget » → seules les missions correspondantes s’affichent, de la plus chère à la moins chère.
+
+Cas négatifs :
+
+- **Format invalide** : postuler à une mission avec le tarif « abc » → message « Le tarif proposé doit être un nombre positif. », aucune candidature créée.
+- **Doublon** : avec « Freelance démo », postuler à « Intégration maquette e-commerce » (déjà candidat) → message « Vous avez déjà postulé à cette mission. ».
 
 ## Authentification sociale
 
@@ -79,7 +86,8 @@ La navigation conserve l’état tant que l’écran reste monté ou que la pile
 
 ## Limites
 
-- Aucun backend ni serveur.
+- Aucun backend ni serveur : rien ne dépend d’un serveur indisponible, l’application fonctionne hors ligne (seul `npx expo start` doit tourner sur le PC pendant le développement).
+- Aucune permission sensible (caméra, localisation…) ni matériel particulier n’est demandé ; un émulateur Android suffit.
 - Aucun secret ni véritable compte Google/Facebook requis.
 - Les données sont locales à l’appareil.
 - Pas d’email vérifié, pas de récupération de mot de passe, pas de paiement, notifications ou messagerie.
