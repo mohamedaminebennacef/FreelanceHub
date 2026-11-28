@@ -10,7 +10,7 @@ import {
 } from "../src/logic/missionRules";
 import { PublishMissionInput, User } from "../src/models/types";
 
-describe("Règles métier FreelanceHub", () => {
+describe("Règles métier Bricola", () => {
   test("T1: publication valide -> mission créée avec statut Ouverte", () => {
     const input: PublishMissionInput = {
       title: "Création landing page",

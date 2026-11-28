@@ -1,9 +1,9 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { cloneSeedData, SeedData } from "../data/seed";
 
-const STORAGE_KEY = "@freelancehub:data";
-const SESSION_KEY = "@freelancehub:session";
-const SEED_VERSION_KEY = "@freelancehub:seed-version";
+const STORAGE_KEY = "@bricola:data";
+const SESSION_KEY = "@bricola:session";
+const SEED_VERSION_KEY = "@bricola:seed-version";
 
 // Une version différente déclenche un seul réensemencement sur l'appareil.
 export const SEED_VERSION = 2;

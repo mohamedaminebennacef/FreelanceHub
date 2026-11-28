@@ -30,14 +30,14 @@ describe("Persistance locale", () => {
   test("migration: ancienne version remplacée, même version conservée", async () => {
     const seed = cloneSeedData();
 
-    await AsyncStorage.setItem("@freelancehub:data", JSON.stringify(seed));
+    await AsyncStorage.setItem("@bricola:data", JSON.stringify(seed));
     await AsyncStorage.setItem(
-      "@freelancehub:seed-version",
+      "@bricola:seed-version",
       String(SEED_VERSION - 1),
     );
     const migrated = await loadAppData();
     expect(migrated?.missions.length).toBe(seed.missions.length);
-    expect(await AsyncStorage.getItem("@freelancehub:seed-version")).toBe(
+    expect(await AsyncStorage.getItem("@bricola:seed-version")).toBe(
       String(SEED_VERSION),
     );
 

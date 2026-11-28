@@ -10,9 +10,9 @@ export interface SeedData {
 const now = Date.now();
 const seedCreatedAt = Date.now();
 
-const DEMO_SALT = "freelancehub-demo-salt";
+const DEMO_SALT = "bricola-demo-salt";
 const DEMO_PASSWORD_HASH =
-  "7e0990c87cda4ecd97db8376b92549b839dc898242eaf396c81b3f3f29723e69";
+  "83bd33bbd79d7b9a901a58941e7f98ff3be411aa0de3e5f141639f98dffe6491";
 
 const users: User[] = [
   {

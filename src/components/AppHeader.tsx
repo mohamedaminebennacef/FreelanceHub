@@ -1,5 +1,5 @@
 import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Avatar } from "./Avatar";
 import { theme } from "../theme";
@@ -21,7 +21,14 @@ export function AppHeader({
         { paddingTop: insets.top, minHeight: 56 + insets.top },
       ]}
     >
-      <Text style={styles.logo}>FreelanceHub</Text>
+      <View style={styles.brand}>
+        <Image
+          source={require("../../assets/logo.png")}
+          style={styles.brandMark}
+          accessibilityLabel="Logo Bricola"
+        />
+        <Text style={styles.logo}>Bricola</Text>
+      </View>
       <View style={styles.actions}>
         <Pressable style={styles.iconButton} accessibilityLabel="Rechercher">
           <Ionicons name="search-outline" size={21} color={theme.colors.text} />
@@ -52,8 +59,10 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.divider,
   },
+  brand: { flexDirection: "row", alignItems: "center", gap: 8 },
+  brandMark: { width: 28, height: 28, borderRadius: 8 },
   logo: {
-    color: theme.colors.primary,
+    color: theme.colors.text,
     fontSize: 21,
     fontWeight: "800",
     letterSpacing: -0.5,

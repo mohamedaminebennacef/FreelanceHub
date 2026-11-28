@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { Animated, Easing, StyleSheet, Text, View } from "react-native";
+import { Animated, Easing, Image, StyleSheet, Text, View } from "react-native";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { SecondaryButton } from "../components/SecondaryButton";
 import { commonStyles, theme } from "../theme";
@@ -77,9 +77,13 @@ export function WelcomeScreen({ navigation }: any) {
             },
           ]}
         >
-          <Text style={styles.logoMarkText}>F</Text>
+          <Image
+            source={require("../../assets/logo.png")}
+            style={styles.logoImage}
+            accessibilityLabel="Logo Bricola"
+          />
         </Animated.View>
-        <Text style={styles.logo}>FreelanceHub</Text>
+        <Text style={styles.logo}>Bricola</Text>
         <Text style={styles.tagline}>Le bon talent. La bonne mission.</Text>
       </View>
       <View style={styles.actions}>
@@ -108,19 +112,11 @@ const styles = StyleSheet.create({
   },
   hero: { flex: 1, justifyContent: "center", alignItems: "center" },
   logoMark: {
-    width: 68,
-    height: 68,
-    borderRadius: 20,
-    backgroundColor: theme.colors.primary,
-    alignItems: "center",
-    justifyContent: "center",
+    width: 84,
+    height: 84,
     marginBottom: 16,
   },
-  logoMarkText: {
-    color: theme.colors.primaryText,
-    fontSize: 38,
-    fontWeight: "900",
-  },
+  logoImage: { width: 84, height: 84, borderRadius: 20 },
   logo: {
     color: theme.colors.text,
     fontSize: 34,

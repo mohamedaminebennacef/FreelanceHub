@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Animated,
   Easing,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -33,7 +34,7 @@ export function SignUpScreen({ navigation }: any) {
   const logoRotate = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    // Petite boucle rebondissante pour rendre le logo FreelanceHub vivant.
+    // Petite boucle rebondissante pour rendre le logo Bricola vivant.
     const animation = Animated.loop(
       Animated.sequence([
         Animated.parallel([
@@ -134,10 +135,12 @@ export function SignUpScreen({ navigation }: any) {
             },
           ]}
         >
-          <View style={styles.logoMark}>
-            <Text style={styles.logoMarkText}>F</Text>
-          </View>
-          <Text style={styles.logoText}>FreelanceHub</Text>
+          <Image
+            source={require("../../assets/logo.png")}
+            style={styles.logoMark}
+            accessibilityLabel="Logo Bricola"
+          />
+          <Text style={styles.logoText}>Bricola</Text>
         </Animated.View>
         <Text style={styles.title}>Créer votre compte</Text>
         <Text style={styles.subtitle}>
@@ -281,15 +284,7 @@ const styles = StyleSheet.create({
   logoMark: {
     width: 58,
     height: 58,
-    borderRadius: 17,
-    backgroundColor: theme.colors.primary,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  logoMarkText: {
-    color: "#FFFFFF",
-    fontSize: 34,
-    fontWeight: "900",
+    borderRadius: 14,
   },
   logoText: {
     color: theme.colors.text,

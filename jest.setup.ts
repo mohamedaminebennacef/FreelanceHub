@@ -4,10 +4,10 @@ jest.mock("@react-native-async-storage/async-storage", () => mockAsyncStorage);
 jest.mock("expo-crypto", () => ({
   CryptoDigestAlgorithm: { SHA256: "SHA-256" },
   digestStringAsync: async (_algorithm: string, input: string) => {
-    if (input === "freelancehub-demo-salt" + "demo1234") {
-      return "7e0990c87cda4ecd97db8376b92549b839dc898242eaf396c81b3f3f29723e69";
+    if (input === "bricola-demo-salt" + "demo1234") {
+      return "83bd33bbd79d7b9a901a58941e7f98ff3be411aa0de3e5f141639f98dffe6491";
     }
-    if (input === "freelancehub-demo-salt" + "mauvais") {
+    if (input === "bricola-demo-salt" + "mauvais") {
       return "hash-mauvais";
     }
     return `hash-${input}`;

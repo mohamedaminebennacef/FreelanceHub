@@ -1,533 +1,393 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <title>Rapport FreelanceHub</title>
-    <style>
-      @page {
-        size: A4;
-        margin: 16mm 14mm;
-      }
-      body {
-        font-family: Arial, sans-serif;
-        font-size: 10.5pt;
-        line-height: 1.35;
-        color: #172033;
-      }
-      h1 {
-        font-size: 24pt;
-        color: #185abd;
-        margin: 0 0 8mm;
-      }
-      h2 {
-        font-size: 16pt;
-        color: #185abd;
-        border-bottom: 1px solid #b9c9df;
-        padding-bottom: 2mm;
-        margin-top: 0;
-      }
-      h3 {
-        font-size: 12pt;
-        color: #26354d;
-      }
-      .page {
-        break-after: page;
-        min-height: 245mm;
-      }
-      .cover {
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .cover h1 {
-        font-size: 30pt;
-      }
-      .placeholder {
-        padding: 3mm;
-        border: 2px dashed #b36b00;
-        background: #fff7df;
-        text-align: center;
-      }
-      .table {
-        width: 100%;
-        border-collapse: collapse;
-      }
-      th,
-      .table td {
-        border: 1px solid #9aa8ba;
-        padding: 2mm;
-        vertical-align: top;
-      }
-      th {
-        background: #eaf2ff;
-      }
-      code,
-      pre {
-        font-family: "Courier New", monospace;
-        font-size: 8.5pt;
-      }
-      pre {
-        background: #f4f6f8;
-        border: 1px solid #d7dde5;
-        padding: 3mm;
-        white-space: pre-wrap;
-      }
-      .small {
-        font-size: 9pt;
-      }
-      .badge {
-        display: inline-block;
-        padding: 1mm 2mm;
-        border-radius: 3mm;
-        background: #dff4e6;
-      }
-      .capture {
-        height: 55mm;
-        border: 2px dashed #777;
-        background: #f2f2f2;
-        text-align: center;
-        padding-top: 23mm;
-      }
-      .footer {
-        font-size: 8pt;
-        color: #667;
-        border-top: 1px solid #ccd;
-        margin-top: 5mm;
-        padding-top: 2mm;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="page cover">
-      <h1>FreelanceHub</h1>
-      <h2>Rapport technique — Mini-projet mobile</h2>
-      <p>
-        <b>Étudiants</b><br />Bennacef Mohamed Amine – Groupe 1<br />Amri Selim
-        – Groupe 2
-      </p>
-      <p><b>Technologie / plateforme</b><br />React Native / Expo — SDK 58</p>
-      <p><b>Version finale</b> : 1.0.0</p>
-      <div class="placeholder">
-        Date / Référence de validation : à compléter après réception de la
-        validation
-      </div>
-      <p>ISSAT Sousse — Développement mobile — 23 novembre 2026</p>
+<head>
+<meta charset="utf-8" />
+<title>Bricola — Rapport technique</title>
+<style>
+  @page { size: A4; margin: 17mm 16mm 18mm 16mm;
+    @bottom-left { content: "Bricola — Rapport technique · Mini-projet mobile"; font: 8pt Arial, sans-serif; color: #6b7280; }
+    @bottom-right { content: counter(page); font: 8pt Arial, sans-serif; color: #6b7280; }
+  }
+  @page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.42; color: #1b2230; margin: 0; }
+  h1 { font-size: 15.5pt; color: #3d4fd6; margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 2px solid #dfe4ff; break-after: avoid; }
+  h2 { font-size: 11.8pt; color: #1b2230; margin: 5mm 0 2mm; break-after: avoid; }
+  h3 { font-size: 10.4pt; color: #3d4fd6; margin: 3.5mm 0 1mm; break-after: avoid; }
+  p { margin: 0 0 2.2mm; }
+  ul { margin: 0 0 2.5mm; padding-left: 5mm; }
+  li { margin-bottom: 0.8mm; }
+  code { font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: 8.6pt; background: #f1f3fb; padding: 0 1mm; border-radius: 1mm; }
+  pre { font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: 8.1pt; line-height: 1.38; background: #f6f7fb; border: 1px solid #dfe3ee; border-left: 3px solid #5b7fff; padding: 2.4mm 3mm; margin: 1mm 0 2.5mm; white-space: pre-wrap; break-inside: avoid; }
+  pre .c { color: #6b7280; }
+  table { width: 100%; border-collapse: collapse; margin: 1mm 0 3mm; font-size: 9pt; break-inside: auto; }
+  th, td { border: 1px solid #cfd5e3; padding: 1.5mm 2mm; vertical-align: top; text-align: left; }
+  th { background: #eef1ff; color: #27306b; font-weight: 700; }
+  tr { break-inside: avoid; }
+  .ok { color: #13803b; font-weight: 700; }
+  .warn { color: #a15c00; font-weight: 700; }
+  .neg { display: inline-block; font-size: 7.5pt; font-weight: 700; color: #b4233a; background: #fde8ec; border-radius: 1mm; padding: 0 1.2mm; }
+  .page { break-before: page; }
+  .ref { font-size: 9pt; color: #3d4fd6; font-weight: 700; margin-bottom: 1mm; }
+  .q { border: 1px solid #e3e7f3; border-radius: 2mm; padding: 2.5mm 3.5mm 1mm; margin-bottom: 3mm; break-inside: avoid; }
+  .q h3 { margin-top: 0; }
+  .note { background: #fff8e6; border: 1px solid #f2d79b; border-radius: 2mm; padding: 2mm 3mm; font-size: 9pt; margin: 2mm 0 3mm; }
+  .muted { color: #6b7280; font-size: 9pt; }
+  figure { margin: 0; text-align: center; }
+  figure img { width: 100%; border: 1px solid #d5dae6; border-radius: 2mm; }
+  figcaption { font-size: 8.4pt; color: #4b5563; margin-top: 1.5mm; text-align: left; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; margin: 2mm 0 3mm; break-inside: avoid; }
+  /* Cover */
+  .cover { height: 258mm; display: flex; flex-direction: column; }
+  .cover .band { background: linear-gradient(135deg, #4C9AFF, #7B61FF); color: #fff; border-radius: 4mm; padding: 14mm 12mm 12mm; display: flex; gap: 9mm; align-items: center; }
+  .cover .band img { width: 34mm; height: 34mm; border-radius: 8mm; box-shadow: 0 2mm 6mm rgba(0,0,0,.25); }
+  .cover .band .t1 { font-size: 34pt; font-weight: 800; letter-spacing: -0.5pt; line-height: 1; }
+  .cover .band .t2 { font-size: 13pt; opacity: .95; margin-top: 3mm; }
+  .cover .inst { font-size: 10pt; color: #4b5563; margin: 0 0 7mm; }
+  .cover table { margin-top: 12mm; font-size: 10.5pt; }
+  .cover td { padding: 3mm 4mm; }
+  .cover td:first-child { width: 58mm; font-weight: 700; background: #f4f6ff; color: #27306b; }
+  .cover .foot { margin-top: auto; font-size: 9pt; color: #6b7280; }
+  .diagram { width: 100%; margin: 1mm 0 2mm; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE DE GARDE ================= -->
+<section class="cover">
+  <p class="inst">Institut Supérieur des Sciences Appliquées et de Technologie de Sousse — Module « Développement mobile »</p>
+  <div class="band">
+    <img src="assets/logo.svg" alt="Logo Bricola" />
+    <div>
+      <div class="t1">Bricola</div>
+      <div class="t2">Rapport technique — Mini-projet d’application mobile</div>
+      <div class="t2" style="font-size:10.5pt;opacity:.85">Plateforme locale de missions entre clients et freelances</div>
     </div>
+  </div>
+  <table>
+    <tr><td>Titre du projet</td><td>Bricola — publier, rechercher, postuler et attribuer des missions freelance</td></tr>
+    <tr><td>Étudiants</td><td>Salim Amri — Groupe 2<br/>Mohamed Amine Bennacef — Groupe 1</td></tr>
+    <tr><td>Technologie et plateforme</td><td>React Native 0.88.1 / Expo SDK 58 (TypeScript) — Android &amp; iOS via Expo Go</td></tr>
+    <tr><td>Date / référence de validation</td><td><span class="warn">À compléter</span> : date et référence de l’accord « VALIDÉ » de l’enseignante (copie dans <code>validation/</code>)</td></tr>
+    <tr><td>Version finale</td><td>1.0.0 — novembre 2026</td></tr>
+  </table>
+  <p class="foot">Archive : <code>EXAM_MOBILE_Amri_Bennacef_Bricola.zip</code> — contient <code>projet/</code>, <code>rapport.pdf</code>, <code>README.md</code>, <code>captures/</code>, <code>validation/</code>, <code>DECLARATION_SOURCES.md</code>.<br/>
+  Remarque : le projet s’appelait initialement « FreelanceHub » ; il a été renommé « Bricola » (du tunisien <i>bricola</i>, « petit boulot ») sans modification du périmètre fonctionnel validé.</p>
+</section>
 
-    <div class="page">
-      <h2>1. Fiche projet et périmètre approuvé — A</h2>
-      <p>
-        <b>Bénéficiaire :</b> étudiants, formateur et entreprise fictive
-        utilisant des profils locaux.
-      </p>
-      <p>
-        <b>Besoin :</b> permettre à des clients de publier des missions et à des
-        freelances de postuler, puis gérer les attributions sans serveur.
-      </p>
-      <p>
-        <b>Objectif mesurable :</b> réaliser quatre actions fiables, avec
-        persistance, deux validations négatives au moins, huit tests automatisés
-        et une application Expo Go.
-      </p>
-      <table class="table">
-        <tr>
-          <th>Fonction</th>
-          <th>Règle métier entrée → traitement → résultat</th>
-          <th>Statut</th>
-        </tr>
-        <tr>
-          <td>Publier</td>
-          <td>
-            Tous champs remplis + budget numérique positif →
-            `validatePublishForm`, création via `createMission` → statut
-            Ouverte.
-          </td>
-          <td>Réalisé</td>
-        </tr>
-        <tr>
-          <td>Rechercher</td>
-          <td>
-            Mot-clé, compétence, budget minimum, tri → filtrage puis tri dans
-            `filterAndSortMissions` → liste/état vide.
-          </td>
-          <td>Réalisé</td>
-        </tr>
-        <tr>
-          <td>Postuler</td>
-          <td>
-            Mission ouverte, message/rate valides, aucune candidature existante
-            → création En attente.
-          </td>
-          <td>Réalisé</td>
-        </tr>
-        <tr>
-          <td>Accepter</td>
-          <td>
-            Client propriétaire + mission ouverte → choisie Acceptée, autres
-            Refusées, mission Attribuée.
-          </td>
-          <td>Réalisé</td>
-        </tr>
-      </table>
-    </div>
+<!-- ================= 1. FICHE PROJET ================= -->
+<section class="page">
+<h1>1. Fiche projet et périmètre approuvé</h1>
 
-    <div class="page">
-      <h2>1. Fiche projet et périmètre approuvé — B</h2>
-      <h3>Périmètre inclus</h3>
-      <ul>
-        <li>Trois profils clients et trois profils freelances fictifs.</li>
-        <li>Huit missions seed et quelques candidatures.</li>
-        <li>Navigation React Navigation avec onglets et pile native.</li>
-        <li>
-          AsyncStorage pour utilisateurs, missions, candidatures et profil
-          courant.
-        </li>
-        <li>Gestion des erreurs visibles et du double appui.</li>
-      </ul>
-      <h3>Périmètre exclu volontairement</h3>
-      <p>
-        Pas de backend, API externe, compte réel, paiement, géolocalisation ou
-        messagerie. Cela respecte les consignes du projet universitaire.
-      </p>
-      <h3>Critères de réussite</h3>
-      <p>
-        Application interactive sur téléphone, au moins trois vues, quatre
-        actions, règle métier non triviale, validations robustes,
-        rafraîchissement de l’interface, persistance testée et documentation
-        reproductible.
-      </p>
-    </div>
+<h2>1.1 Besoin, bénéficiaires et objectif</h2>
+<p><b>Problème.</b> Un petit client (commerce, association, étudiant entrepreneur) qui cherche quelqu’un pour une tâche ponctuelle — un logo, un script Excel, un montage vidéo — n’a pas d’outil simple pour publier son besoin, comparer des propositions chiffrées et choisir <i>une seule</i> personne. Côté freelance, il faut pouvoir trouver rapidement les missions correspondant à ses compétences et à un budget minimum.</p>
+<p><b>Bénéficiaires.</b> Deux profils aux rôles fixes : le <b>client</b> (publie et attribue) et le <b>freelance</b> (cherche et postule). Une personne qui veut les deux rôles crée deux comptes : ce choix simplifie les permissions et évite qu’un utilisateur postule à sa propre mission.</p>
+<p><b>Objectif mesurable.</b> Sur un smartphone, sans serveur ni réseau : (1) un client publie une mission valide en moins d’une minute ; (2) un freelance retrouve une mission par mot-clé, compétence et budget ; (3) une candidature invalide ou en double est refusée avec un message visible ; (4) l’acceptation d’une candidature attribue la mission et refuse automatiquement toutes les autres ; (5) toutes ces données survivent à une fermeture complète de l’application.</p>
 
-    <div class="page">
-      <h2>2. Architecture, modèles et navigation — A</h2>
-      <pre>
-App.tsx
-  └─ SafeAreaProvider / AppProvider
-       └─ Bootstrap (chargement users + session AsyncStorage)
-            └─ AppNavigator
-                 ├─ AuthStack : Welcome, Login, SignUp, ChooseRole
-                 ├─ ClientTabs : Mes missions, Publier, Profil
-                 └─ FreelanceTabs : Missions, Mes candidatures, Profil
+<h2>1.2 Technologie et décisions de validation</h2>
+<ul>
+  <li><b>Type :</b> application hybride-native (React Native rend de vrais composants natifs), lancée via Expo Go.</li>
+  <li><b>Langage :</b> TypeScript ; navigation React Navigation 7 (pile + onglets) ; persistance AsyncStorage ; hachage local <code>expo-crypto</code>.</li>
+  <li><b>Hors périmètre (décidé à la validation) :</b> backend, paiement, messagerie, géolocalisation, notifications push. Les connexions Google/Facebook sont simulées par des profils fictifs <code>@example.com</code>.</li>
+  <li><b>Validation :</b> <span class="warn">date / référence à reporter ici</span> depuis le document conservé dans <code>validation/</code>.</li>
+</ul>
 
-Écrans → AppContext → authRules/missionRules → storage.ts → AsyncStorage</pre
-      >
-      <p>
-        <b>Navigation :</b> la session choisit automatiquement le flux racine.
-        Sans compte : AuthStack; rôle client : ClientTabs; rôle freelance :
-        FreelanceTabs. MissionDetail reçoit missionId. PublishMission et Apply
-        sont interdits hors du rôle correspondant.
-      </p>
-      <p>
-        <b>Navigation :</b> le profil est la vue initiale. Après sélection,
-        `navigate("MainTabs")`. Depuis une carte, `navigate("MissionDetail", {
-        missionId })`. Depuis le détail, Postuler ouvre `Apply` avec le même
-        identifiant.
-      </p>
-    </div>
+<h2>1.3 Les quatre actions validées</h2>
+<table>
+  <tr><th style="width:17%">Fonction</th><th>Règle métier : entrée → traitement → résultat</th><th style="width:21%">Code</th><th style="width:10%">Statut</th></tr>
+  <tr><td><b>A1 Publier</b> (client)</td><td>Titre, description, compétences, délai, budget → tous non vides, budget nombre &gt; 0, compétences découpées/normalisées/dédoublonnées → mission ajoutée en tête avec statut <i>Ouverte</i>.</td><td><code>validatePublishForm</code>, <code>createMission</code></td><td class="ok">Réalisé</td></tr>
+  <tr><td><b>A2 Rechercher / filtrer / trier</b> (freelance)</td><td>Mot-clé, compétence, budget min., tri date|budget → filtre insensible à la casse sur titre+description, égalité exacte de compétence, budget ≥ min → liste triée ou état vide.</td><td><code>filterAndSortMissions</code></td><td class="ok">Réalisé</td></tr>
+  <tr><td><b>A3 Postuler</b> (freelance)</td><td>Message, tarif → mission non attribuée, pas de candidature existante du même freelance, message non vide, tarif &gt; 0 → candidature <i>En attente</i>.</td><td><code>validateApplication</code>, <code>createApplication</code></td><td class="ok">Réalisé</td></tr>
+  <tr><td><b>A4 Accepter</b> (client)</td><td>Mission + candidature choisie → client propriétaire, mission ouverte, candidature cohérente → mission <i>Attribuée</i>, choisie <i>Acceptée</i>, toutes les autres <i>Refusées</i>.</td><td><code>acceptApplication</code></td><td class="ok">Réalisé</td></tr>
+</table>
+<p class="muted"><b>Demandé / réalisé / non réalisé.</b> Les quatre actions demandées sont réalisées. Ajouts réalisés hors des quatre actions : inscription/connexion locales avec rôle fixe, refus individuel d’une candidature, réinitialisation des données de démo. Non réalisé : vraie authentification OAuth (seulement préparée), notifications.</p>
+</section>
 
-    <div class="page">
-      <h2>2. Architecture, modèles et navigation — B</h2>
-      <h3>Modèles réels</h3>
-      <pre>
-interface User { id; name; email; role: 'client'|'freelance'; provider: 'local'|'google'|'facebook'; passwordHash?; salt?; createdAt }
-interface Session { userId: string|null }
-interface Mission { id; clientId; title; description;
-  skills: string[]; budget: number; deadline: string;
-  status: 'Ouverte'|'Attribuée'; createdAt: number }
-interface Application { id; missionId; freelanceId; message;
-  proposedRate: number; status; createdAt: number }</pre
-      >
-      <p>
-        Définis dans `src/models/types.ts`. `src/data/seed.ts` fournit trois
-        clients, trois freelances, huit missions et trois candidatures via
-        `cloneSeedData`.
-      </p>
-      <h3>Opérations principales</h3>
-      <ul>
-        <li>
-          `validatePublishForm` puis `createMission` modifient la liste des
-          missions.
-        </li>
-        <li>`filterAndSortMissions` ne modifie pas les données.</li>
-        <li>
-          `validateApplication` puis `createApplication` ajoutent une
-          candidature.
-        </li>
-        <li>
-          `acceptApplication` change mission et toutes les candidatures
-          concernées.
-        </li>
-      </ul>
-    </div>
+<!-- ================= 2. ARCHITECTURE ================= -->
+<section class="page">
+<h1>2. Architecture, modèles et navigation</h1>
 
-    <div class="page">
-      <h2>3. Extraits de code personnels commentés — Extrait A</h2>
-      <p>
-        <b>Fichier/fonction :</b> `src/logic/missionRules.ts` →
-        `acceptApplication`.
-      </p>
-      <pre>
-if (mission.status === "Attribuée") {
-  return { ok:false, error:"Cette mission est déjà attribuée." };
-}
+<h2>2.1 Diagramme des vues et modules</h2>
+<svg class="diagram" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" font-size="11">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
+  <g stroke="#4b5563" stroke-width="1.3" fill="none" marker-end="url(#a)">
+    <path d="M95 46 H140"/><path d="M265 46 H300"/>
+    <path d="M380 70 V95"/>
+    <path d="M330 120 L190 150"/><path d="M380 120 V150"/><path d="M430 120 L570 150"/>
+    <path d="M190 205 L330 240"/><path d="M380 205 V235"/><path d="M570 205 L430 240"/>
+    <path d="M500 262 H545"/><path d="M660 262 H685"/>
+  </g>
+  <g font-weight="700">
+    <rect x="10" y="26" width="85" height="40" rx="8" fill="#eef1ff" stroke="#5b7fff"/><text x="52" y="44" text-anchor="middle">index.ts</text><text x="52" y="58" text-anchor="middle" font-weight="400" font-size="9.5">registerRootComponent</text>
+    <rect x="140" y="26" width="125" height="40" rx="8" fill="#eef1ff" stroke="#5b7fff"/><text x="202" y="44" text-anchor="middle">App.tsx</text><text x="202" y="58" text-anchor="middle" font-weight="400" font-size="9.5">AppProvider → Bootstrap</text>
+    <rect x="300" y="22" width="160" height="48" rx="8" fill="#eef1ff" stroke="#5b7fff"/><text x="380" y="41" text-anchor="middle">AppContext.tsx</text><text x="380" y="56" text-anchor="middle" font-weight="400" font-size="9.5">état métier + actions</text>
+    <rect x="290" y="95" width="180" height="25" rx="8" fill="#fff" stroke="#7B61FF"/><text x="380" y="112" text-anchor="middle">AppNavigator (selon currentUser)</text>
+    <rect x="80" y="150" width="220" height="55" rx="8" fill="#f6f7fb" stroke="#9aa3b8"/><text x="190" y="168" text-anchor="middle">AuthStack (non connecté)</text><text x="190" y="184" text-anchor="middle" font-weight="400" font-size="9.5">Welcome · Login · SignUp</text><text x="190" y="197" text-anchor="middle" font-weight="400" font-size="9.5">ChooseRole {provider, profile}</text>
+    <rect x="310" y="150" width="140" height="55" rx="8" fill="#f6f7fb" stroke="#9aa3b8"/><text x="380" y="168" text-anchor="middle">ClientTabs</text><text x="380" y="184" text-anchor="middle" font-weight="400" font-size="9.5">Mes missions · Publier</text><text x="380" y="197" text-anchor="middle" font-weight="400" font-size="9.5">Profil</text>
+    <rect x="470" y="150" width="200" height="55" rx="8" fill="#f6f7fb" stroke="#9aa3b8"/><text x="570" y="168" text-anchor="middle">FreelanceTabs</text><text x="570" y="184" text-anchor="middle" font-weight="400" font-size="9.5">Missions · Mes candidatures</text><text x="570" y="197" text-anchor="middle" font-weight="400" font-size="9.5">Profil</text>
+    <rect x="260" y="235" width="240" height="55" rx="8" fill="#fff" stroke="#7B61FF"/><text x="380" y="253" text-anchor="middle">RootStack (écrans poussés)</text><text x="380" y="269" text-anchor="middle" font-weight="400" font-size="9.5">MissionDetail {missionId}</text><text x="380" y="282" text-anchor="middle" font-weight="400" font-size="9.5">Apply {missionId} · PublishMission</text>
+    <rect x="545" y="240" width="115" height="44" rx="8" fill="#ecfdf3" stroke="#22a05a"/><text x="602" y="258" text-anchor="middle">logic/*Rules.ts</text><text x="602" y="273" text-anchor="middle" font-weight="400" font-size="9.5">fonctions pures</text>
+    <rect x="685" y="240" width="70" height="44" rx="8" fill="#fff4e5" stroke="#d48806"/><text x="720" y="258" text-anchor="middle">storage</text><text x="720" y="273" text-anchor="middle" font-weight="400" font-size="9.5">AsyncStorage</text>
+  </g>
+</svg>
+<p>Le code est découpé en couches : <code>src/screens/</code> (vues), <code>src/components/</code> (cartes, champs, boutons réutilisables), <code>src/context/AppContext.tsx</code> (état global et orchestration), <code>src/logic/</code> (règles métier <b>pures</b>, sans React, donc testables avec Jest), <code>src/storage/storage.ts</code> (lecture/écriture AsyncStorage) et <code>src/models/types.ts</code> (types). Un écran ne modifie jamais directement les données : il appelle une action du contexte, qui appelle une règle pure puis sauvegarde.</p>
+
+<h2>2.2 Modèle de données</h2>
+<pre><span class="c">// src/models/types.ts (extrait)</span>
+export type MissionStatus = "Ouverte" | "Attribuée";
+export type ApplicationStatus = "En attente" | "Acceptée" | "Refusée";
+export interface Mission { id; clientId; title; description; skills: string[];
+  budget: number; deadline: string; status: MissionStatus; createdAt: number; … }
+export interface Application { id; missionId; freelanceId; message;
+  proposedRate: number; status: ApplicationStatus; createdAt: number }
+export interface User { id; name; email; role: "client" | "freelance";
+  provider: "local" | "google" | "facebook"; passwordHash?; salt?; createdAt }</pre>
+<p>Les collections <code>users</code>, <code>missions</code> et <code>applications</code> sont des tableaux dans l’état React et dans un seul objet JSON sauvegardé sous la clé <code>@bricola:data</code>. Les relations se font par identifiant (<code>mission.clientId → user.id</code>, <code>application.missionId → mission.id</code>). Le jeu de démonstration (<code>src/data/seed.ts</code>) contient 4 clients, 6 freelances, 20 missions et plus de 25 candidatures ; un test (<code>__tests__/seedConsistency.test.ts</code>) vérifie qu’il n’y a ni doublon, ni candidature orpheline, et qu’une mission attribuée a exactement une candidature acceptée.</p>
+<table>
+  <tr><th>Opération</th><th>Effet sur le modèle</th><th>Validations</th></tr>
+  <tr><td><code>createMission</code></td><td>ajoute une <code>Mission</code> <i>Ouverte</i> en tête du tableau</td><td>champs non vides, budget &gt; 0, ≥ 1 compétence</td></tr>
+  <tr><td><code>createApplication</code></td><td>ajoute une <code>Application</code> <i>En attente</i></td><td>mission ouverte, pas de doublon, message, tarif &gt; 0</td></tr>
+  <tr><td><code>acceptApplication</code></td><td>mission → <i>Attribuée</i> ; candidatures de la mission → <i>Acceptée</i>/<i>Refusée</i></td><td>rôle client, propriétaire, mission ouverte, cohérence</td></tr>
+  <tr><td><code>rejectApplication</code></td><td>une candidature → <i>Refusée</i></td><td>propriétaire, statut <i>En attente</i></td></tr>
+</table>
+
+<h2>2.3 Navigation</h2>
+<p>La racine n’utilise pas de <code>navigate("Home")</code> après connexion : <code>AppNavigator</code> <b>choisit l’arbre de navigation à partir de <code>currentUser</code></b>. Quand le contexte met <code>currentUser</code> à jour (connexion, inscription, déconnexion), React remonte automatiquement le bon flux. Les écrans réservés à un rôle (<code>PublishMission</code>, <code>Apply</code>) ne sont même pas déclarés dans la pile de l’autre rôle. Les données passées entre vues sont des identifiants (<code>{ missionId }</code>), jamais des copies d’objets, ce qui garantit que l’écran de détail affiche toujours la version à jour.</p>
+</section>
+
+<!-- ================= 3. EXTRAITS ================= -->
+<section style="margin-top:6mm">
+<h1>3. Trois extraits de code personnels commentés</h1>
+
+<h3>Extrait A — règle métier : attribuer une mission</h3>
+<p class="ref">src/logic/missionRules.ts → acceptApplication (l. 185–244)</p>
+<pre>if (currentClient.role !== "client") return { ok: false, error: "Seul un client peut accepter une candidature." };
+if (mission.clientId !== currentClient.id) return { ok: false, error: "Vous ne pouvez gérer que vos propres missions." };
+if (mission.status === "Attribuée") return { ok: false, error: "Cette mission est déjà attribuée." };
+<span class="c">// … vérifie que la candidature appartient bien à la mission …</span>
+const updatedMission: Mission = { ...mission, status: "Attribuée" };
 const updatedApplications = applications.map((item) => {
-  if (item.missionId !== mission.id) return item;
-  return item.id === selectedApplication.id
-    ? { ...item, status: "Acceptée" as const }
-    : { ...item, status: "Refusée" as const };
-});</pre
-      >
-      <p>
-        <b>Entrées :</b> mission, candidature choisie, liste, utilisateur
-        courant. <b>Étapes :</b> contrôler rôle, propriété, mission ouverte,
-        cohérence de candidature. <b>Sortie :</b> mission attribuée et
-        candidatures mises à jour.
-      </p>
-      <p>
-        <b>Cas normal :</b> acceptation réussie. <b>Cas négatif :</b> mauvais
-        client ou seconde acceptation. <b>Test :</b> T7 et T8 passent.
-      </p>
-    </div>
+  if (item.missionId !== mission.id) return item;               <span class="c">// autres missions : inchangées</span>
+  if (item.id === selectedApplication.id) return { ...item, status: "Acceptée" as const };
+  return { ...item, status: "Refusée" as const };               <span class="c">// toutes les autres : refusées</span>
+});</pre>
+<p><b>Entrées :</b> la mission, la candidature choisie, la liste complète des candidatures, l’utilisateur courant. <b>Algorithme :</b> quatre gardes (rôle, propriété, statut, cohérence), puis une transformation <i>immuable</i> avec <code>map</code> et l’opérateur de décomposition : aucun objet d’origine n’est modifié, ce qui permet à React de détecter le changement. <b>Résultat :</b> <code>{ ok, mission, applications }</code> ou <code>{ ok: false, error }</code>. Tests : T7 (cas normal) et T8 (seconde acceptation, mauvais client).</p>
 
-    <div class="page">
-      <h2>3. Extraits de code personnels commentés — Extraits B/C</h2>
-      <h3>Extrait B — événement utilisateur</h3>
-      <p>
-        <b>Fichier/fonction :</b> `src/screens/MissionDetailScreen.tsx` →
-        `onAccept`.
-      </p>
-      <pre>
-const onAccept = async (applicationId: string) => {
-  if (acceptingRef.current) return;
-  acceptingRef.current = true;
+<h3>Extrait B — événement utilisateur : envoyer une candidature</h3>
+<p class="ref">src/screens/ApplyScreen.tsx → onSubmit (l. 30–50)</p>
+<pre>const onSubmit = async () => {
+  if (submittingRef.current || isSubmitting) return;   <span class="c">// anti double appui</span>
+  submittingRef.current = true; setIsSubmitting(true); setError("");
+  const result = await applyToMission(missionId, { message, proposedRate });
+  submittingRef.current = false; setIsSubmitting(false);
+  if (!result.ok) { setError(result.error ?? "Impossible de postuler."); return; }
+  setToast("Votre candidature a été envoyée.");
+  setTimeout(() => navigation.goBack(), 350);
+};</pre>
+<p><b>Événement :</b> appui sur « Envoyer ma candidature ». <b>Action métier :</b> <code>applyToMission</code> du contexte (validation + création + sauvegarde). <b>UI mise à jour :</b> message d’erreur rouge sous les champs en cas de refus ; sinon toast de confirmation puis retour à la liste. Le <code>useRef</code> bloque un second appui avant la fin de l’<code>await</code>, ce qu’un simple état React ne garantit pas (la mise à jour d’état est asynchrone) : sur un téléphone, un double tap créerait sinon deux candidatures.</p>
+
+<h3>Extrait C — validation et état : refuser une candidature invalide</h3>
+<p class="ref">src/logic/missionRules.ts → validateApplication (l. 123–156)</p>
+<pre>if (mission.status === "Attribuée") return { ok: false, error: "Cette mission est déjà attribuée." };
+const duplicate = applications.some(
+  (item) => item.missionId === mission.id &amp;&amp; item.freelanceId === freelanceId);
+if (duplicate) return { ok: false, error: "Vous avez déjà postulé à cette mission." };
+if (!message.trim()) return { ok: false, error: "Le message est obligatoire." };
+const parsedRate = parsePositiveNumber(proposedRate);   <span class="c">// Number() + isFinite + &gt; 0</span>
+if (parsedRate === null) return { ok: false, error: "Le tarif proposé doit être un nombre positif." };</pre>
+<p><b>Cas normal :</b> mission ouverte, première candidature, message et tarif valides → <code>{ ok: true }</code>. <b>Cas d’erreur :</b> doublon (capture 6), tarif « abc » (capture 2), message vide, mission attribuée. L’ordre des contrôles est volontaire : les règles métier bloquantes (mission fermée, doublon) passent avant les erreurs de saisie, pour ne pas faire corriger un formulaire qui sera de toute façon refusé. <b>Test :</b> T6 (Jest) et vérification manuelle T5/T6.</p>
+</section>
+
+<!-- ================= 4. TESTS ================= -->
+<section class="page">
+<h1>4. Tests et démonstration</h1>
+<p><b>Environnement.</b> Tests automatisés : Jest 30.5 + <code>jest-expo</code> 58 (AsyncStorage et <code>expo-crypto</code> simulés dans <code>jest.setup.ts</code>), Node.js 26.13, Linux. Commande : <code>npm test -- --runInBand</code> → <b>4 suites, 20 tests, 20 réussis</b> ; <code>npx tsc --noEmit</code> → 0 erreur. Vérification manuelle le 28/11/2026 : <b>émulateur Android Pixel 10 Pro XL, Android 17 (API 37), 1344 × 2992 px, Expo Go 58.0.6</b>, serveur <code>npx expo start</code> sur Linux ; comptes <code>freelance1@demo.tn</code> et <code>client4@demo.tn</code> (mot de passe fictif <code>demo1234</code>).</p>
+
+<table>
+  <tr><th style="width:6%">N°</th><th style="width:33%">Action / données</th><th style="width:27%">Attendu</th><th style="width:24%">Observé</th><th style="width:10%">Statut</th></tr>
+  <tr><td>T1</td><td><b>Publier</b> (client) : « Création landing page », compétences « react, css », budget 1000, délai 2026-12-31 → <code>validatePublishForm</code> puis <code>createMission</code> <span class="muted">(test Jest T1)</span></td><td>validation OK ; mission <i>Ouverte</i>, <code>clientId</code> correct, compétences <code>["react","css"]</code></td><td>conforme</td><td class="ok">Réussi</td></tr>
+  <tr><td>T2</td><td><b>Rechercher</b> sur les 20 missions du seed : mot-clé « application », compétence « react native », budget min. 2000, tri « budget » <span class="muted">(Jest T2)</span></td><td>résultat non vide ; toutes contiennent le mot-clé, budget ≥ 2000, ordre budget décroissant</td><td>ordre et contenu conformes</td><td class="ok">Réussi</td></tr>
+  <tr><td>T3</td><td><b>Postuler</b> (manuel) : freelance démo → « Montage de 5 vidéos Instagram Reels », message, tarif 450 <span class="muted">(+ Jest T3)</span></td><td>retour à la liste ; candidature <i>En attente</i> en tête de « Mes candidatures »</td><td>conforme (capture 7)</td><td class="ok">Réussi</td></tr>
+  <tr><td>T4</td><td><b>Navigation / état</b> : après T3, <b>arrêt forcé</b> d’Expo Go (<code>am force-stop</code>) puis réouverture, onglet « Mes candidatures » <span class="muted">(+ Jest T4, A4)</span></td><td>session restaurée sans reconnexion ; candidature 450 DT toujours présente</td><td>conforme : ouverture directe sur « Missions », candidature présente</td><td class="ok">Réussi</td></tr>
+  <tr><td>T5 <span class="neg">NÉG.</span></td><td><b>Format invalide</b> : même mission, message rempli, tarif « abc »</td><td>refus, message « Le tarif proposé doit être un nombre positif. », aucune candidature créée</td><td>message affiché, app stable (capture 2)</td><td class="ok">Réussi</td></tr>
+  <tr><td>T6 <span class="neg">NÉG.</span></td><td><b>Doublon</b> : freelance démo postule à « Intégration maquette e-commerce » (déjà candidat dans le seed) <span class="muted">(+ Jest T6 : mission attribuée)</span></td><td>refus « Vous avez déjà postulé à cette mission. »</td><td>message affiché (capture 6)</td><td class="ok">Réussi</td></tr>
+</table>
+<p class="muted">Tests automatisés complémentaires : T7 acceptation (mission attribuée, une seule acceptée, autres refusées), T8 seconde acceptation / mauvais client refusés, T9 refus individuel, A1–A9 authentification (inscription, hachage, mot de passe erroné générique, doublon d’email, permissions par rôle, compte social réutilisé), migration du seed.</p>
+
+<h2>Bugs corrigés et limites</h2>
+<ul>
+  <li><b>Double candidature par double appui</b> : corrigé par le verrou <code>submittingRef</code> (extrait B).</li>
+  <li><b>Comptes de démo inutilisables après le renommage</b> : le hachage pré-calculé du mot de passe de démo dépend du sel <code>"&lt;nom&gt;-demo-salt"</code>. En renommant l’application, la connexion « Freelance démo » renvoyait « Email ou mot de passe incorrect » alors que les tests Jest passaient (car <code>expo-crypto</code> y est simulé). Détecté pendant le test manuel ; le hachage a été recalculé (<code>SHA-256("bricola-demo-salt" + "demo1234")</code>) dans <code>seed.ts</code> et <code>jest.setup.ts</code>. Leçon : un test simulé ne prouve pas la valeur réelle d’un hachage.</li>
+  <li><b>Parcours complet vérifié :</b> après déconnexion, le client propriétaire (<code>client4@demo.tn</code>) voit la candidature de 450 DT (capture 8), l’accepte après confirmation : la mission passe à <i>Attribuée</i>, la candidature à <i>Acceptée</i> et les boutons d’action disparaissent (capture 3). Règle aussi couverte par Jest T7/T8.</li>
+  <li><b>Remarque :</b> l’icône d’engrenage visible en haut à droite des captures 3 et 8 est le bouton d’outils d’Expo Go (mode développement), pas un élément de l’application.</li>
+  <li><b>Limite :</b> si AsyncStorage échoue, l’état en mémoire reste à jour mais un message <code>storageMessage</code> est affiché et la donnée ne survivra pas à une fermeture.</li>
+</ul>
+
+<h2>Captures</h2>
+<div class="shots">
+  <figure><img src="captures/capture-1-ecran-principal.jpg" alt="" /><figcaption><b>Capture 1 — écran principal.</b> Liste des 20 missions (freelance) : recherche, puces de compétences, budget min., tri date/budget. Fonction A2.</figcaption></figure>
+  <figure><img src="captures/capture-2-interaction-validation.jpg" alt="" /><figcaption><b>Capture 2 — interaction et cas négatif.</b> Tarif « abc » refusé par <code>validateApplication</code> ; message visible, rien n’est créé. Test T5.</figcaption></figure>
+  <figure><img src="captures/capture-3-resultat-mission-attribuee.jpg" alt="" /><figcaption><b>Capture 3 — résultat métier.</b> Le client accepte la candidature : « Mission attribuée à Nour Développeuse », statut <i>Acceptée</i>, mission <i>Attribuée</i>. Fonction A4.</figcaption></figure>
+</div>
+</section>
+
+<!-- ================= 5. Q1-Q8 ================= -->
+<section class="page">
+<h1>5. Huit réponses sur notre code</h1>
+
+<div class="q">
+<h3>Q1 — Type d’application et contrainte mobile</h3>
+<p class="ref">App.tsx, src/screens/ApplyScreen.tsx (l. 70–78), src/navigation/AppNavigator.tsx</p>
+<p>Application <b>hybride-native</b> : React Native/Expo en TypeScript ; le JavaScript pilote de vrais composants natifs. Choix justifié par une seule base de code Android/iOS, l’essai immédiat sur téléphone avec Expo Go (sans compilation Android Studio) et le typage TypeScript qui détecte les erreurs de modèle avant l’exécution.</p>
+<p><b>Contrainte mobile qui a modifié la conception :</b> le <b>clavier virtuel</b> cache la moitié inférieure d’un petit écran, donc le bouton d’envoi. Chaque formulaire est enveloppé ainsi :</p>
+<pre>&lt;KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}&gt;
+  &lt;ScrollView keyboardShouldPersistTaps="handled" …&gt;</pre>
+<p><code>keyboardShouldPersistTaps="handled"</code> permet de toucher le bouton dès le premier appui sans fermer d’abord le clavier. Autre conséquence : la navigation par <b>onglets en bas</b> (hauteur 72) pour être atteinte au pouce, au lieu d’un menu en haut.</p>
+</div>
+
+<div class="q">
+<h3>Q2 — Point d’entrée et initialisation</h3>
+<p class="ref">index.ts → App.tsx (App, Bootstrap) → src/context/AppContext.tsx (useEffect l. 119–147) → src/storage/storage.ts (loadAppData)</p>
+<pre>registerRootComponent(App);                       <span class="c">// index.ts</span>
+&lt;SafeAreaProvider&gt;&lt;AppProvider&gt;&lt;Bootstrap /&gt;&lt;/AppProvider&gt;&lt;/SafeAreaProvider&gt;
+<span class="c">// AppContext : au montage</span>
+const loaded = await loadAppData();               <span class="c">// données ou seed (si absent / version ≠ 2)</span>
+const sessionUserId = await loadSession();
+setCurrentUser(sessionUserId ? loaded.users.find((u) =&gt; u.id === sessionUserId) ?? null : null);
+setIsLoading(false);</pre>
+<p><b>Séquence :</b> (1) <code>index.ts</code> enregistre <code>App</code> ; (2) <code>App</code> place les fournisseurs ; (3) <code>AppProvider</code> lance <code>bootstrap()</code> : lecture des données et de la session ; si la version du seed stockée diffère de <code>SEED_VERSION</code>, réensemencement unique ; (4) tant que <code>isLoading</code> est vrai, <code>Bootstrap</code> affiche un indicateur « Chargement des données locales… » ; (5) puis <code>AppNavigator</code> affiche le flux d’authentification ou celui du rôle. La session n’est restaurée que si l’utilisateur existe encore, ce qui évite un état incohérent après une réinitialisation.</p>
+</div>
+
+<div class="q">
+<h3>Q3 — Modèle de données : création et transformation</h3>
+<p class="ref">src/models/types.ts ; src/logic/missionRules.ts → createMission (l. 72–88), parseSkills (l. 32–40)</p>
+<pre>export function parseSkills(rawSkills: string): string[] {
+  return rawSkills.split(",").map((s) =&gt; normalizeText(s))
+    .filter((s, i, arr) =&gt; s.length &gt; 0 &amp;&amp; arr.indexOf(s) === i);   <span class="c">// vide/doublon exclus</span>
+}
+return { id: `mission-${now}-${…}`, clientId, title: input.title.trim(),
+  skills: parseSkills(input.skills), budget: Number(input.budget), status: "Ouverte", createdAt: now };</pre>
+<p><b>Création :</b> le formulaire fournit des chaînes (<code>PublishMissionInput</code>) ; <code>createMission</code> les transforme en <code>Mission</code> typée : texte nettoyé, budget converti en nombre, compétences « React, react , css, » → <code>["react","css"]</code>. <b>Modification :</b> <code>acceptApplication</code> (extrait A) produit de nouveaux objets <code>{ ...mission, status: "Attribuée" }</code> ; le contexte remplace la mission avec <code>missions.map(...)</code> puis appelle <code>setMissions</code>.</p>
+</div>
+
+<div class="q">
+<h3>Q4 — Événement → traitement → interface</h3>
+<p class="ref">MissionDetailScreenNew.tsx → onAccept (l. 97–103) → AppContext.acceptMissionApplication (l. 248–) → missionRules.acceptApplication</p>
+<pre>const onAccept = async (applicationId: string) =&gt; {
+  if (acceptingRef.current) return; acceptingRef.current = true;
   const result = await acceptMissionApplication(mission.id, applicationId);
   acceptingRef.current = false;
-  Alert.alert(result.ok ? "Succès" : "Refus", ...);
-};</pre
-      >
-      <p>
-        Un refus synchronise le verrou avant appel. Après la réponse, une alerte
-        indique le succès ou l’erreur; les listes sont mises à jour par le
-        contexte.
-      </p>
-      <h3>Extrait C — validation/navigation/état</h3>
-      <p>
-        <b>Fichier/fonction :</b> `src/screens/ApplyScreen.tsx` → `onSubmit`.
-      </p>
-      <pre>
-const result = await applyToMission(missionId, { message, proposedRate });
-if (!result.ok) { setError(result.error ?? "Impossible de postuler."); return; }
-navigation.goBack();</pre
-      >
-      <p>
-        Le message inline reste dans l’écran en cas d’échec. Le retour
-        rafraîchit les données à partir du contexte, et `missionId` protège la
-        navigation paramétrée.
-      </p>
-    </div>
+  if (!result.ok) Alert.alert("Refus", result.error ?? "Opération refusée.");
+};
+<span class="c">// AppContext, après succès de la règle pure :</span>
+setMissions(nextMissions); setApplications(result.applications);
+await persistState(users, currentUser, nextMissions, result.applications);</pre>
+<p><b>Réception :</b> le client touche « Accepter » sous une candidature, une confirmation <code>Alert</code> appelle <code>onAccept</code>. <b>Traitement :</b> le contexte retrouve la mission et la candidature, vérifie <code>canAcceptApplication</code> puis appelle la règle pure. <b>État :</b> <code>setMissions</code>/<code>setApplications</code> remplacent les tableaux. <b>Affichage :</b> tous les écrans abonnés au contexte se ré-affichent : badge <i>Attribuée</i> sur la carte, boutons d’action masqués, statuts <i>Acceptée</i>/<i>Refusée</i> visibles côté freelance. En cas d’échec, une alerte affiche la raison.</p>
+</div>
 
-    <div class="page">
-      <h2>4. Tableau des six tests représentatifs</h2>
-      <table class="table">
-        <tr>
-          <th>N°</th>
-          <th>Action / données</th>
-          <th>Attendu</th>
-          <th>Observé / statut</th>
-        </tr>
-        <tr>
-          <td>T1</td>
-          <td>Publication avec budget 1000, compétences react/css</td>
-          <td>Mission Ouverte</td>
-          <td>PASS — Jest</td>
-        </tr>
-        <tr>
-          <td>T2</td>
-          <td>
-            Recherche application + react native + budget 2000 + tri budget
-          </td>
-          <td>Résultats pertinents, budget décroissant</td>
-          <td>PASS — Jest</td>
-        </tr>
-        <tr>
-          <td>T3</td>
-          <td>Candidature nouvelle et valide</td>
-          <td>Application En attente</td>
-          <td>PASS — Jest</td>
-        </tr>
-        <tr>
-          <td>T4</td>
-          <td>Sauvegarde puis redémarrage simulé AsyncStorage</td>
-          <td>Profil/missions/candidatures restaurés</td>
-          <td>PASS — Jest</td>
-        </tr>
-        <tr>
-          <td>T5</td>
-          <td>Titre vide; budget -5; budget abc</td>
-          <td>Chaque cas rejeté</td>
-          <td>PASS — Jest</td>
-        </tr>
-        <tr>
-          <td>T6</td>
-          <td>Doublon et mission attribuée</td>
-          <td>Deux refus</td>
-          <td>PASS — Jest</td>
-        </tr>
-      </table>
-      <p>
-        <b>Résultats complets :</b> 4 suites, 19 tests, 19 réussis. Vérification
-        TypeScript sans erreur.
-      </p>
-      <p>
-        <b>Environnement :</b> Node 23.9.0, npm 10.9.2, Expo SDK 58, React
-        Native 0.88.1, Linux. Les interactions Expo Go restent à confirmer
-        visuellement par les étudiants.
-      </p>
-    </div>
+<div class="q">
+<h3>Q5 — Validation et cas négatif</h3>
+<p class="ref">src/logic/authRules.ts → validateSignUp (l. 27–50), validateLogin (l. 116–130) ; LoginScreen.tsx</p>
+<pre>if (name.length &lt; 2) errors.name = "Le nom doit contenir au moins 2 caractères.";
+if (!/^\S+@\S+\.\S+$/.test(email)) errors.email = "Adresse email invalide.";
+if (existingUsers.some((u) =&gt; u.email?.toLowerCase() === email)) errors.email = "Cet email est déjà utilisé.";
+if (input.password.length &lt; 6) errors.password = "Le mot de passe doit contenir au moins 6 caractères.";
+<span class="c">// validateLogin : même message pour email inconnu et mauvais mot de passe</span>
+if (hash !== user.passwordHash) return { ok: false, error: "Email ou mot de passe incorrect" };</pre>
+<p><code>validateSignUp</code> renvoie un objet d’erreurs <b>par champ</b> : <code>SignUpScreen</code> affiche chaque message sous le champ concerné, ce qui permet de tout corriger en une fois. Pour la connexion, le message est volontairement générique pour ne pas révéler si un email existe. <b>Cas négatif testé :</b> <code>freelance1@demo.tn</code> + « mauvais » → message rouge « Email ou mot de passe incorrect », aucune session créée (capture 5, test Jest A7). Après 5 échecs, <code>LoginScreen</code> bloque le bouton 30 secondes.</p>
+</div>
 
-    <div class="page">
-      <h2>5. Huit réponses — Q1 à Q4</h2>
-      <h3>Q1 — Type d’app et contrainte mobile</h3>
-      <p>
-        <b>Fichier :</b> `App.tsx`. React Native/Expo est hybride-native au sens
-        cross-platform natif : JavaScript/TypeScript génère des composants React
-        Native. Le clavier et les petits écrans ont imposé
-        `KeyboardAvoidingView`, `ScrollView`, zones tactiles ≥44 px et textes
-        lisibles.
-      </p>
-      <h3>Q2 — Entrée et initialisation</h3>
-      <p>
-        `App.tsx` charge `AppProvider`, puis `Bootstrap` lit `isLoading`.
-        `AppContext` appelle `loadAppData` et `loadSession`; il restaure
-        l’utilisateur uniquement si son identifiant existe dans `users`.
-      </p>
-      <h3>Q3 — Modèle et modifications</h3>
-      <p>
-        `src/models/types.ts` décrit les modèles. `createMission` ajoute une
-        mission Ouverte; `createApplication` ajoute En attente;
-        `acceptApplication` attribue la mission et met à jour les statuts.
-      </p>
-      <h3>Q4 — Événement → traitement → interface</h3>
-      <p>
-        Accepter appelle `onAccept`, `AppContext.acceptMissionApplication`, puis
-        `acceptApplication`. Le succès met à jour les états React, réécrit
-        AsyncStorage et le détail affiche les nouveaux badges.
-      </p>
-    </div>
+<div class="q">
+<h3>Q6 — Navigation et transfert de données</h3>
+<p class="ref">src/navigation/types.ts ; MissionListScreen.tsx (l. 330–333) ; ApplyScreen.tsx (l. 18, 28)</p>
+<pre>export type RootStackParamList = { MissionDetail: { missionId: string }; Apply: { missionId: string }; … };
+onPress={() =&gt; navigation.navigate("Apply", { missionId: item.id })}      <span class="c">// liste → formulaire</span>
+const { missionId } = route.params;                                       <span class="c">// ApplyScreen</span>
+const mission = missions.find((item) =&gt; item.id === missionId);
+setTimeout(() =&gt; navigation.goBack(), 350);                               <span class="c">// retour après succès</span></pre>
+<p>La sélection est transportée comme <b>paramètre de route typé</b>. L’écran cible relit la mission dans le contexte : si elle a été modifiée entre-temps, il affiche la version à jour ; si elle n’existe plus, il affiche « Mission introuvable. » au lieu de planter. Le résultat (nouvelle candidature) n’a pas besoin d’être renvoyé : il est dans l’état partagé, donc l’onglet « Mes candidatures » l’affiche immédiatement. Le passage entre flux (Auth ↔ Client ↔ Freelance) se fait par l’état <code>currentUser</code>, pas par <code>navigate</code> (§ 2.3).</p>
+</div>
 
-    <div class="page">
-      <h2>5. Huit réponses — Q5 à Q8</h2>
-      <h3>Q5 — Validation négative</h3>
-      <p>
-        <b>Fichier :</b> `src/logic/missionRules.ts` → `validatePublishForm`.
-        Budget ≤0 ou non numérique retourne `{ok:false,error:"Le budget doit
-        être un nombre positif."}`. L’écran affiche `Text style={styles.error}`.
-        T5 couvre les cas.
-      </p>
-      <p>
-        <b>Fichier :</b> `src/logic/authRules.ts` valide avec `validateSignUp`
-        le nom, l’email, le doublon, le mot de passe et le rôle. `validateLogin`
-        retourne toujours « Email ou mot de passe incorrect ». Les écrans
-        affichent les erreurs inline.
-      </p>
-      <h3>Q6 — Navigation et transfert</h3>
-      <p>
-        <b>Fichier :</b> `src/navigation/AppNavigator.tsx`, `MissionListScreen`,
-        `MissionDetailScreen`. Une carte transmet `{ missionId: item.id }`; le
-        détail lit `route.params.missionId`.
-      </p>
-      <p>
-        <b>Fichier :</b> `src/navigation/AppNavigator.tsx` choisit AuthStack,
-        ClientFlow ou FreelanceFlow selon `currentUser`. PublishMission et Apply
-        ne sont pas déclarés pour l’autre rôle; les permissions sont aussi
-        vérifiées dans `AppContext`.
-      </p>
-      <h3>Q7 — États temporaire/UI/persisté</h3>
-      <p>
-        Les champs et filtres sont temporaires. Users, session, missions et
-        applications sont persistés dans AsyncStorage. Back conserve l’état
-        monté; reload/fermeture restaurent les données; `logOut` supprime la
-        session.
-      </p>
-      <h3>Q8 — Explication/amélioration</h3>
-      <p>
-        `acceptApplication` vérifie rôle, propriété, statut, cohérence puis
-        refuse automatiquement les autres candidatures. Amélioration réaliste :
-        ajouter une validation synchrone dans la liste pour masquer les boutons
-        au clic. T7/T8 restent les tests de vérification.
-      </p>
-    </div>
+<div class="q">
+<h3>Q7 — État temporaire, état d’interface, données sauvegardées</h3>
+<p class="ref">MissionListScreen.tsx (useState l. 24–31) ; AppContext.persistState (l. 87–109) ; storage.ts (saveAppData, saveSession)</p>
+<table>
+  <tr><th>Catégorie</th><th>Exemples dans le code</th><th>Navigation / retour</th><th>Rechargement / rotation</th><th>Fermeture complète</th></tr>
+  <tr><td>Temporaire</td><td><code>keyword</code>, <code>minBudget</code>, <code>message</code>, <code>proposedRate</code>, <code>error</code></td><td>conservé tant que l’écran reste monté (onglets) ; perdu au <code>goBack</code> d’Apply</td><td>perdu au rechargement (orientation bloquée en portrait dans <code>app.json</code>)</td><td>perdu</td></tr>
+  <tr><td>Interface</td><td><code>isLoading</code>, <code>isSubmitting</code>, <code>refreshing</code>, toast, onglet actif</td><td>recalculé</td><td>recalculé</td><td>perdu</td></tr>
+  <tr><td>Sauvegardé</td><td><code>users</code>, <code>missions</code>, <code>applications</code> (<code>@bricola:data</code>), session (<code>@bricola:session</code>)</td><td>conservé</td><td>restauré par <code>loadAppData</code></td><td>restauré ; session conservée jusqu’à « Se déconnecter »</td></tr>
+</table>
+<p>Chaque action métier appelle <code>persistState</code> <i>après</i> la mise à jour de l’état : l’écriture AsyncStorage est donc réelle, pas supposée. Vérifié manuellement (T4 : candidature présente après rechargement) et par Jest (T4 : sauvegarde puis lecture ; A4 : session restaurée puis effacée).</p>
+</div>
 
-    <div class="page">
-      <h2>6. Bilan / sources</h2>
-      <h3>Travail réalisé</h3>
-      <p>
-        Application complète, règles métier pures, architecture
-        contexte/persistance, navigation typée, formulaires validés, composants
-        réutilisables, huit tests, README, déclaration et scripts ZIP.
-      </p>
-      <h3>Éléments non réalisés ou à compléter</h3>
-      <p>
-        Captures réelles Expo Go, accord daté de l’enseignante et captures dans
-        le rapport PDF. Aucun backend n’est prévu.
-      </p>
-      <h3>Limite connue</h3>
-      <p>
-        Si AsyncStorage échoue, l’application reste utilisable en mémoire mais
-        les données risquent de ne pas survivre à une fermeture; une erreur
-        visible est conservée.
-      </p>
-      <h3>Amélioration réaliste</h3>
-      <p>
-        Ajouter des notifications locales lorsque une candidature est acceptée
-        ou refusée, sans serveur ni API externe.
-      </p>
-      <h3>Dépendances et vérification</h3>
-      <p>
-        Dépendances principales listées dans `package.json`. Tests Jest : 8/8
-        réussis. TypeScript : aucune erreur. Interface responsive validée avec
-        les composants réutilisables centralisés dans `src/theme.ts` et
-        `src/components/`. Export Expo Android/iOS : réalisé avec `npx expo
-        export --platform all`.
-      </p>
-      <p>
-        <b>Aide IA :</b> OpenCode/Copilot a généré du code et des documents; les
-        étudiants déclarent avoir revu, testé et compris le travail.
-      </p>
-    </div>
+<div class="q">
+<h3>Q8 — Analyse et amélioration d’une fonction</h3>
+<p class="ref">src/logic/missionRules.ts → filterAndSortMissions (l. 91–121)</p>
+<pre>const keyword = normalizeText(filters.keyword); const minBudget = Number(filters.minBudget);
+const hasMinBudget = Number.isFinite(minBudget) &amp;&amp; minBudget &gt; 0;
+const filtered = missions.filter((m) =&gt; (!keyword || normalizeText(m.title).includes(keyword)
+    || normalizeText(m.description).includes(keyword))
+  &amp;&amp; (!skill || m.skills.some((s) =&gt; normalizeText(s) === skill))
+  &amp;&amp; (!hasMinBudget || m.budget &gt;= minBudget));
+const sorted = [...filtered];
+if (filters.sortBy === "budget") sorted.sort((a, b) =&gt; b.budget - a.budget || b.createdAt - a.createdAt);
+else sorted.sort((a, b) =&gt; b.createdAt - a.createdAt);</pre>
+<p><b>Entrées :</b> tableau de missions et filtres saisis (chaînes). <b>Étapes :</b> normalisation (trim + minuscules) ; un filtre vide est ignoré ; un budget non numérique (« abc ») est ignoré au lieu de vider la liste ; copie avant tri pour ne pas modifier l’état React ; égalité de budget départagée par la date. <b>Sortie :</b> nouveau tableau trié. <b>Cas limites :</b> liste vide → état vide « Aucune mission trouvée » ; budget négatif → ignoré.</p>
+<p><b>Limite constatée :</b> la recherche est sensible aux accents : « developpement » ne trouve pas « Développement », ce qui est fréquent quand on tape vite sur un clavier de téléphone. <b>Amélioration vérifiable :</b> retirer les diacritiques dans <code>normalizeText</code> :</p>
+<pre>value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")</pre>
+<p><b>Test qui la validerait :</b> avec une mission « Création logo café », <code>filterAndSortMissions(missions, { keyword: "creation cafe", … })</code> doit retourner cette mission (échoue aujourd’hui, réussirait après modification), et T2 doit continuer à passer.</p>
+</div>
+</section>
 
-    <div class="page">
-      <h2>Évolution du périmètre</h2>
-      <p>
-        L’authentification locale, la séparation stricte des rôles
-        client/freelance, les comptes sociaux fictifs et les garde-fous de
-        navigation ont été ajoutés après la proposition initiale. Cette
-        évolution nécessite et est couverte par la validation mise à jour du
-        professeur : <b>à compléter avec la date / référence de validation</b>.
-        Le périmètre reste sans backend ni service réel.
-      </p>
-    </div>
+<!-- ================= 6. BILAN ================= -->
+<section style="margin-top:6mm">
+<h1>6. Bilan, sources et déclaration des aides</h1>
 
-    <div class="page">
-      <h2>Annexes — Captures authentiques à insérer</h2>
-      <p class="placeholder">
-        Capture 1 — SignUpScreen avec cartes de rôle, champs et boutons sociaux.
-      </p>
-      <div class="capture">CAPTURE 1 — à prendre depuis Expo Go</div>
-      <p><b>Légende :</b> Création client/freelance avec choix du rôle fixe.</p>
-      <p class="placeholder">
-        Capture 2 — LoginScreen avec comptes démo et boutons Google/Facebook.
-      </p>
-      <div class="capture">CAPTURE 2 — à prendre depuis Expo Go</div>
-      <p>
-        <b>Légende :</b> Connexion locale rapide et sélection sociale fictive.
-      </p>
-      <p class="placeholder">
-        Capture 3 — Accueil role-specific : Mes missions ou Missions.
-      </p>
-      <div class="capture">CAPTURE 3 — à prendre depuis Expo Go</div>
-      <p><b>Légende :</b> Flux client ou freelance strictement séparé.</p>
-    </div>
-  </body>
+<h2>Travail réalisé</h2>
+<p>Application Bricola complète : 4 actions validées fonctionnelles sur téléphone, plus de 3 vues réellement différentes (liste, détail, formulaire de candidature, publication, candidatures, profil, authentification), échange de données entre vues par <code>missionId</code>, un modèle structuré (<code>User</code>, <code>Mission</code>, <code>Application</code>), une règle métier non triviale (attribution exclusive avec refus automatique), validations visibles (champs vides, formats, doublons, permissions), persistance réelle AsyncStorage avec migration de version du seed, 20 tests Jest réussis. Identité visuelle : nouveau nom « Bricola » et logo (icône, icône adaptative Android, splash, favicon, en-tête et écrans d’accueil).</p>
+
+<h2>Non réalisé / limites</h2>
+<ul>
+  <li>Pas de serveur : les données sont propres à un appareil ; deux téléphones ne partagent pas les missions.</li>
+  <li>Authentification de démonstration : SHA-256 + sel local, pas PBKDF2/bcrypt ; Google/Facebook simulés.</li>
+  <li>Pas de notification quand une candidature est acceptée : le freelance doit ouvrir « Mes candidatures ».</li>
+</ul>
+<p><b>Amélioration techniquement réaliste :</b> la recherche insensible aux accents (Q8), puis des notifications locales <code>expo-notifications</code> déclenchées au changement de statut d’une candidature, toujours sans serveur.</p>
+
+<h2>Dépendances</h2>
+<p>React 19.3, React Native 0.88.1, Expo SDK 58 (<code>expo-crypto</code>, <code>expo-status-bar</code>, <code>@expo/vector-icons</code>), React Navigation 7 (<code>native</code>, <code>native-stack</code>, <code>bottom-tabs</code>), <code>@react-native-async-storage/async-storage</code> 2.2, <code>react-native-safe-area-context</code>, <code>react-native-screens</code>, <code>react-native-gesture-handler</code> ; développement : TypeScript 6.0, Jest 30.5, <code>jest-expo</code>. Versions exactes : <code>package.json</code> et <code>package-lock.json</code>.</p>
+
+<h2>Références</h2>
+<ul>
+  <li>Cours « Développement mobile » (Mme Selma Belgacem Ben Mansour) et TP01–TP05.</li>
+  <li>Documentation officielle : React Native (KeyboardAvoidingView, FlatList), Expo (Expo Go, expo-crypto, app.json), React Navigation 7 (paramètres de route typés, navigation conditionnelle selon l’authentification), AsyncStorage, Jest.</li>
+</ul>
+
+<h2>Déclaration des aides</h2>
+<ul>
+  <li><b>GitHub Copilot</b> (assistant IA) : proposition de la structure, d’une partie du code, des tests et des premiers documents.</li>
+  <li><b>Claude Code</b> (assistant IA d’Anthropic) : renommage du produit en « Bricola », création du logo et des icônes, détection et correction du hachage de démo après renommage, captures sur émulateur Android et rédaction de ce rapport à partir du code existant.</li>
+  <li><b>Vérification par les étudiants :</b> relecture et compréhension des fichiers cités, exécution de <code>npx tsc --noEmit</code> et <code>npm test</code> (20/20), parcours manuels T3–T6 et acceptation sur émulateur Android. Le détail figure dans <code>DECLARATION_SOURCES.md</code>.</li>
+</ul>
+<div class="note">Avant le dépôt : reporter la date/référence de validation (page de garde et § 1.2) et placer l’accord daté dans <code>validation/</code>.</div>
+</section>
+
+<!-- ================= ANNEXE ================= -->
+<section class="page">
+<h1>Annexe — Captures complémentaires</h1>
+<div class="shots">
+  <figure><img src="captures/capture-4-accueil-logo.jpg" alt="" /><figcaption><b>Capture 4 — accueil.</b> Nouveau logo Bricola et choix « Créer un compte » / « Se connecter » (<code>WelcomeScreen</code>).</figcaption></figure>
+  <figure><img src="captures/capture-5-connexion-erreur.jpg" alt="" /><figcaption><b>Capture 5 — connexion refusée.</b> Mauvais mot de passe → message générique (Q5, test A7).</figcaption></figure>
+  <figure><img src="captures/capture-6-doublon.jpg" alt="" /><figcaption><b>Capture 6 — doublon refusé.</b> Candidature déjà existante → « Vous avez déjà postulé à cette mission. » (T6).</figcaption></figure>
+</div>
+<div class="shots">
+  <figure><img src="captures/capture-7-mes-candidatures.jpg" alt="" /><figcaption><b>Capture 7 — candidature créée.</b> Tarif 450 DT, <i>En attente</i>, en tête de « Mes candidatures » ; toujours présente après arrêt forcé (T3/T4).</figcaption></figure>
+  <figure><img src="captures/capture-8-candidature-recue.jpg" alt="" /><figcaption><b>Capture 8 — côté client.</b> Le client propriétaire reçoit la candidature et peut l’accepter ou la refuser (avant A4).</figcaption></figure>
+  <div></div>
+</div>
+<h2>Logo</h2>
+<p>Le logo est un « b » minuscule géométrique (une barre et un anneau) blanc sur un dégradé bleu → violet repris du thème de l’application (<code>#4C9AFF</code> → <code>#7B61FF</code>), avec un point ambre (<code>#F7C65B</code>) qui représente la mission qui « rejoint » le talent. Il reste lisible à 28 px dans l’en-tête. Source vectorielle : <code>assets/logo.svg</code> ; dérivés PNG : <code>icon.png</code>, <code>android-icon-*.png</code>, <code>splash-icon.png</code>, <code>favicon.png</code>, <code>logo.png</code>.</p>
+</section>
+
+</body>
 </html>

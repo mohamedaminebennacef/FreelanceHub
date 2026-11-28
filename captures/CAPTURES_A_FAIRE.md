@@ -1,23 +1,16 @@
-# Captures à prendre sur Expo Go
+# Captures
 
-Les captures ci-dessous doivent être prises par les étudiants depuis l’application réelle. Ne pas utiliser de captures simulées.
+Captures authentiques prises le 28/11/2026 dans Expo Go 58.0.6 sur émulateur Android (Pixel 10 Pro XL, Android 17 / API 37).
 
-## Capture 1 — Écran principal
+| Fichier | Écran | Fonction / test |
+|---|---|---|
+| `capture-1-ecran-principal.jpg` | `MissionListScreen` (freelance) | A2 — écran principal |
+| `capture-2-interaction-validation.jpg` | `ApplyScreen`, tarif « abc » refusé | T5 — cas négatif format |
+| `capture-3-resultat-mission-attribuee.jpg` | `MissionDetailScreen` (client), mission attribuée | A4 — résultat métier |
+| `capture-4-accueil-logo.jpg` | `WelcomeScreen` avec le logo | accueil |
+| `capture-5-connexion-erreur.jpg` | `LoginScreen`, mauvais mot de passe | Q5 / A7 |
+| `capture-6-doublon.jpg` | `ApplyScreen`, candidature en double | T6 — cas négatif doublon |
+| `capture-7-mes-candidatures.jpg` | `MyApplicationsScreen` | T3 / T4 |
+| `capture-8-candidature-recue.jpg` | `MissionDetailScreen` (client), avant acceptation | A4 |
 
-- Écran : `MissionListScreen` avec le profil freelance.
-- Objectif : montrer la liste des missions, la recherche, les filtres, le tri et les cartes lisibles.
-- Nom suggéré : `capture-1-ecran-principal.jpg`
-
-## Capture 2 — Interaction fonctionnelle
-
-- Écran : `MissionDetailScreen` puis `ApplyScreen` ou détail client avec candidature.
-- Objectif : montrer une interaction réelle : champs de postulation ou candidature à accepter.
-- Nom suggéré : `capture-2-interaction.jpg`
-
-## Capture 3 — Cas de traitement/résultat
-
-- Écran : message visible après succès, refus de validation, mission attribuée ou liste avec statut.
-- Objectif : démontrer un cas négatif ou un résultat métier, avec un message et un statut visibles.
-- Nom suggéré : `capture-3-resultat.jpg`
-
-Insérer les trois captures dans les emplacements correspondants de `rapport.pdf` après leur prise authentique.
+L’engrenage en haut à droite des captures 3 et 8 est le bouton d’outils d’Expo Go (mode développement).

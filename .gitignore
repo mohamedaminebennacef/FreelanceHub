@@ -43,3 +43,7 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+.playwright-mcp/
+
+# Archive de rendu (générée par make-zip)
+*.zip

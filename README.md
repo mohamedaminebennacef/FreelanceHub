@@ -1,8 +1,8 @@
-# FreelanceHub
+# Bricola
 
 ## Présentation
 
-FreelanceHub est une application mobile React Native/Expo locale. Elle distingue strictement deux rôles fixes :
+Bricola est une application mobile React Native/Expo locale. Elle distingue strictement deux rôles fixes :
 
 - **Client** : publie des missions, consulte ses candidatures et accepte une candidature.
 - **Freelance** : consulte les missions, recherche/filtre/trie, puis postule.
